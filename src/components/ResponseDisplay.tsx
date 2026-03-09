@@ -1,5 +1,10 @@
 interface ResponseDisplayProps {
-  response: { status?: number; statusText?: string; time?: number; body?: string } | null
+  response: {
+    status?: number
+    statusText?: string
+    time?: number
+    body?: string
+  } | null
 }
 
 function ResponseDisplay({ response }: ResponseDisplayProps) {

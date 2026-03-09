@@ -4,7 +4,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'danger'
 }
 
-function Button({ variant = 'primary', className = '', children, ...props }: ButtonProps) {
+function Button({
+  variant = 'primary',
+  className = '',
+  children,
+  ...props
+}: ButtonProps) {
   return (
     <button
       type="button"

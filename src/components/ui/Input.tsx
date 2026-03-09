@@ -13,7 +13,11 @@ function Input({ error, label, id, ...props }: InputProps) {
           {label}
         </label>
       )}
-      <input id={id} className={`input ${error ? 'input--error' : ''}`} {...props} />
+      <input
+        id={id}
+        className={`input ${error ? 'input--error' : ''}`}
+        {...props}
+      />
       {error && <span className="input-error">{error}</span>}
     </div>
   )

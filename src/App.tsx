@@ -4,7 +4,7 @@ import ResponseDisplay from './components/ResponseDisplay'
 import { useApiRequest } from './hooks/useApiRequest'
 
 function App() {
-  const { stage, response } = useApiRequest()
+  const { stage, response, send } = useApiRequest()
 
   return (
     <div className="app">
@@ -12,7 +12,10 @@ function App() {
         <h1>API Playground</h1>
       </header>
       <main className="app-main">
-        <RequestComposer />
+        <RequestComposer
+          onSend={send}
+          disabled={stage === 'sending' || stage === 'waiting'}
+        />
         <PipelineVisualization stage={stage} />
         <ResponseDisplay response={response} />
       </main>

@@ -1,9 +1,17 @@
+import type { HttpMethod, RequestStage } from '../types'
+
+export interface RequestParams {
+  url: string
+  method: HttpMethod
+  body: string
+}
+
 export function useApiRequest() {
   return {
-    stage: 'idle' as const,
+    stage: 'idle' as RequestStage,
     response: null,
     error: null,
-    send: () => {},
+    send: (_params: RequestParams) => {},
     cancel: () => {},
   }
 }
