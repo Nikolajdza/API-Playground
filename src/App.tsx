@@ -5,8 +5,15 @@ import { useApiRequest } from './hooks/useApiRequest'
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut'
 import { REQUEST_STAGE, KEYBOARD_KEY } from './constants'
 
+function formatCountdown(seconds: number): string {
+  const m = Math.floor(seconds / 60)
+  const s = seconds % 60
+  return `${m}:${s.toString().padStart(2, '0')}`
+}
+
 function App() {
-  const { stage, response, error, send, cancel } = useApiRequest()
+  const { stage, response, error, countdownSeconds, send, cancel } =
+    useApiRequest()
   const isRequestActive =
     stage === REQUEST_STAGE.SENDING || stage === REQUEST_STAGE.WAITING
 
@@ -24,6 +31,11 @@ function App() {
           disabled={isRequestActive}
           showCancel={isRequestActive}
         />
+        {countdownSeconds !== null && (
+          <p className="countdown" aria-live="polite">
+            Timeout in: {formatCountdown(countdownSeconds)}
+          </p>
+        )}
         <PipelineVisualization stage={stage} />
         {error && <p className="app-error">{error}</p>}
         <ResponseDisplay response={response} />

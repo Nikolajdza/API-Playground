@@ -24,6 +24,12 @@ export const HTTP_METHOD = {
 
 export type HttpMethod = (typeof HTTP_METHOD)[keyof typeof HTTP_METHOD]
 
+export const TIMEOUT_SECONDS = {
+  DEFAULT: 30,
+  MIN: 1,
+  MAX: 120,
+} as const
+
 export const DEFAULT_TIMEOUT_MS = 30_000
 
 export const MOCK_DELAY_MS = {

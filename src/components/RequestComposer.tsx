@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { HttpMethod } from '../types'
-import { HTTP_METHOD } from '../constants'
+import { HTTP_METHOD, TIMEOUT_SECONDS } from '../constants'
 import Input from './ui/Input'
 import Select from './ui/Select'
 import Button from './ui/Button'
-import { validateUrl } from '../utils/validation'
+import { validateUrl, validateTimeout } from '../utils/validation'
 
 const METHOD_OPTIONS: { value: HttpMethod; label: string }[] = [
   { value: HTTP_METHOD.GET, label: HTTP_METHOD.GET },
@@ -17,6 +17,7 @@ interface RequestParams {
   url: string
   method: HttpMethod
   body: string
+  timeoutSeconds: number
 }
 
 interface RequestComposerProps {
@@ -35,20 +36,35 @@ function RequestComposer({
   const [url, setUrl] = useState('')
   const [method, setMethod] = useState<HttpMethod>(HTTP_METHOD.GET)
   const [body, setBody] = useState('')
+  const [timeoutSeconds, setTimeoutSeconds] = useState(
+    String(TIMEOUT_SECONDS.DEFAULT)
+  )
   const [urlError, setUrlError] = useState<string | null>(null)
+  const [timeoutError, setTimeoutError] = useState<string | null>(null)
 
   const isBodyEnabled =
     method === HTTP_METHOD.POST || method === HTTP_METHOD.PUT
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const error = validateUrl(url)
-    if (error) {
-      setUrlError(error)
+    const urlValidation = validateUrl(url)
+    if (urlValidation) {
+      setUrlError(urlValidation)
+      return
+    }
+    const timeoutValidation = validateTimeout(timeoutSeconds)
+    if (timeoutValidation) {
+      setTimeoutError(timeoutValidation)
       return
     }
     setUrlError(null)
-    onSend({ url, method, body })
+    setTimeoutError(null)
+    onSend({
+      url,
+      method,
+      body,
+      timeoutSeconds: Number.parseInt(timeoutSeconds, 10),
+    })
   }
 
   return (
@@ -72,6 +88,20 @@ function RequestComposer({
           options={METHOD_OPTIONS}
           value={method}
           onChange={(e) => setMethod(e.target.value as HttpMethod)}
+        />
+
+        <Input
+          id="timeout"
+          label="Timeout (seconds)"
+          type="number"
+          min={TIMEOUT_SECONDS.MIN}
+          max={TIMEOUT_SECONDS.MAX}
+          value={timeoutSeconds}
+          onChange={(e) => setTimeoutSeconds(e.target.value)}
+          onBlur={() =>
+            timeoutSeconds && setTimeoutError(validateTimeout(timeoutSeconds))
+          }
+          error={timeoutError ?? undefined}
         />
 
         {isBodyEnabled && (

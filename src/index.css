@@ -48,6 +48,12 @@
   border-radius: 6px;
 }
 
+.countdown {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0369a1;
+}
+
 /* Request Composer */
 .request-composer {
   padding: 1.5rem;
