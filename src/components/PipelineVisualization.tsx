@@ -1,4 +1,13 @@
 import type { RequestStage } from '../types'
+import { REQUEST_STAGE } from '../constants'
+
+const PIPELINE_STAGES: RequestStage[] = [
+  REQUEST_STAGE.IDLE,
+  REQUEST_STAGE.SENDING,
+  REQUEST_STAGE.WAITING,
+  REQUEST_STAGE.SUCCESS,
+  REQUEST_STAGE.ERROR,
+]
 
 interface PipelineVisualizationProps {
   stage: RequestStage
@@ -7,7 +16,19 @@ interface PipelineVisualizationProps {
 function PipelineVisualization({ stage }: PipelineVisualizationProps) {
   return (
     <section className="pipeline" aria-label="Request pipeline">
-      <p className="pipeline-stage">Stage: {stage}</p>
+      <div className="pipeline-stages" role="list">
+        {PIPELINE_STAGES.map((s) => (
+          <div
+            key={s}
+            role="listitem"
+            className={`pipeline-stage pipeline-stage--${s} ${
+              stage === s ? 'pipeline-stage--active' : ''
+            }`}
+          >
+            <span className="pipeline-stage-label">{s}</span>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

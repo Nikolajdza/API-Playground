@@ -40,12 +40,26 @@
   min-height: 200px;
 }
 
+.app-error {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 6px;
+}
+
 /* Request Composer */
 .request-composer {
   padding: 1.5rem;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #f8fafc;
+}
+
+.request-composer-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 /* Pipeline Visualization */
@@ -56,9 +70,38 @@
   background: #fff;
 }
 
+.pipeline-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .pipeline-stage {
-  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 6px;
+  background: #f1f5f9;
   color: #64748b;
+}
+
+.pipeline-stage--active {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.pipeline-stage--success.pipeline-stage--active {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.pipeline-stage--error.pipeline-stage--active {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.pipeline-stage-label {
+  text-transform: capitalize;
 }
 
 /* Response Display */
@@ -67,6 +110,34 @@
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #fff;
+}
+
+.response-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.response-status {
+  font-weight: 600;
+  color: #16a34a;
+}
+
+.response-time {
+  color: #64748b;
+}
+
+.response-body {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  font-family: ui-monospace, monospace;
+  background: #f8fafc;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* Form controls */

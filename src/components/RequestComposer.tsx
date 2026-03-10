@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import type { HttpMethod } from '../types'
+import { HTTP_METHOD } from '../constants'
 import Input from './ui/Input'
 import Select from './ui/Select'
 import Button from './ui/Button'
 import { validateUrl } from '../utils/validation'
 
 const METHOD_OPTIONS: { value: HttpMethod; label: string }[] = [
-  { value: 'GET', label: 'GET' },
-  { value: 'POST', label: 'POST' },
-  { value: 'PUT', label: 'PUT' },
-  { value: 'DELETE', label: 'DELETE' },
+  { value: HTTP_METHOD.GET, label: HTTP_METHOD.GET },
+  { value: HTTP_METHOD.POST, label: HTTP_METHOD.POST },
+  { value: HTTP_METHOD.PUT, label: HTTP_METHOD.PUT },
+  { value: HTTP_METHOD.DELETE, label: HTTP_METHOD.DELETE },
 ]
 
 interface RequestParams {
@@ -20,16 +21,24 @@ interface RequestParams {
 
 interface RequestComposerProps {
   onSend: (params: RequestParams) => void
+  onCancel?: () => void
   disabled?: boolean
+  showCancel?: boolean
 }
 
-function RequestComposer({ onSend, disabled }: RequestComposerProps) {
+function RequestComposer({
+  onSend,
+  onCancel,
+  disabled,
+  showCancel,
+}: RequestComposerProps) {
   const [url, setUrl] = useState('')
-  const [method, setMethod] = useState<HttpMethod>('GET')
+  const [method, setMethod] = useState<HttpMethod>(HTTP_METHOD.GET)
   const [body, setBody] = useState('')
   const [urlError, setUrlError] = useState<string | null>(null)
 
-  const isBodyEnabled = method === 'POST' || method === 'PUT'
+  const isBodyEnabled =
+    method === HTTP_METHOD.POST || method === HTTP_METHOD.PUT
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -81,9 +90,16 @@ function RequestComposer({ onSend, disabled }: RequestComposerProps) {
           </div>
         )}
 
-        <Button type="submit" disabled={disabled}>
-          Send
-        </Button>
+        <div className="request-composer-actions">
+          <Button type="submit" disabled={disabled}>
+            Send
+          </Button>
+          {showCancel && onCancel && (
+            <Button type="button" variant="danger" onClick={onCancel}>
+              Cancel
+            </Button>
+          )}
+        </div>
       </form>
     </section>
   )
