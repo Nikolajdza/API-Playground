@@ -1,3 +1,5 @@
+import { formatResponseBody } from '../utils/formatters'
+
 interface ResponseDisplayProps {
   response: {
     status: number
@@ -10,6 +12,8 @@ interface ResponseDisplayProps {
 function ResponseDisplay({ response }: ResponseDisplayProps) {
   if (!response) return null
 
+  const formattedBody = formatResponseBody(response.body)
+
   return (
     <section className="response-display" aria-label="Response">
       <div className="response-meta">
@@ -18,7 +22,7 @@ function ResponseDisplay({ response }: ResponseDisplayProps) {
         </span>
         <span className="response-time">Completed in {response.time}ms</span>
       </div>
-      <pre className="response-body">{response.body}</pre>
+      <pre className="response-body">{formattedBody}</pre>
     </section>
   )
 }

@@ -86,6 +86,13 @@ export function useApiRequest() {
     }
   }, [])
 
+  const reset = useCallback(() => {
+    setStage(REQUEST_STAGE.IDLE)
+    setResponse(null)
+    setError(null)
+    setCountdownSeconds(null)
+  }, [])
+
   return {
     stage,
     response,
@@ -93,5 +100,6 @@ export function useApiRequest() {
     countdownSeconds,
     send,
     cancel,
+    reset,
   }
 }

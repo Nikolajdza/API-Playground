@@ -23,6 +23,7 @@ interface RequestParams {
 interface RequestComposerProps {
   onSend: (params: RequestParams) => void
   onCancel?: () => void
+  onFormChange?: () => void
   disabled?: boolean
   showCancel?: boolean
 }
@@ -30,6 +31,7 @@ interface RequestComposerProps {
 function RequestComposer({
   onSend,
   onCancel,
+  onFormChange,
   disabled,
   showCancel,
 }: RequestComposerProps) {
@@ -75,7 +77,10 @@ function RequestComposer({
           label="URL"
           type="url"
           value={url}
-          onChange={(e) => setUrl(e.target.value)}
+          onChange={(e) => {
+            setUrl(e.target.value)
+            onFormChange?.()
+          }}
           onBlur={() => url && setUrlError(validateUrl(url))}
           placeholder="https://api.example.com/endpoint"
           error={urlError ?? undefined}
@@ -87,7 +92,10 @@ function RequestComposer({
           label="Method"
           options={METHOD_OPTIONS}
           value={method}
-          onChange={(e) => setMethod(e.target.value as HttpMethod)}
+          onChange={(e) => {
+            setMethod(e.target.value as HttpMethod)
+            onFormChange?.()
+          }}
         />
 
         <Input
@@ -97,7 +105,10 @@ function RequestComposer({
           min={TIMEOUT_SECONDS.MIN}
           max={TIMEOUT_SECONDS.MAX}
           value={timeoutSeconds}
-          onChange={(e) => setTimeoutSeconds(e.target.value)}
+          onChange={(e) => {
+            setTimeoutSeconds(e.target.value)
+            onFormChange?.()
+          }}
           onBlur={() =>
             timeoutSeconds && setTimeoutError(validateTimeout(timeoutSeconds))
           }
@@ -113,7 +124,10 @@ function RequestComposer({
               id="body"
               className="input textarea"
               value={body}
-              onChange={(e) => setBody(e.target.value)}
+              onChange={(e) => {
+                setBody(e.target.value)
+                onFormChange?.()
+              }}
               placeholder='{"key": "value"}'
               rows={6}
             />

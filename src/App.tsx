@@ -12,7 +12,7 @@ function formatCountdown(seconds: number): string {
 }
 
 function App() {
-  const { stage, response, error, countdownSeconds, send, cancel } =
+  const { stage, response, error, countdownSeconds, send, cancel, reset } =
     useApiRequest()
   const isRequestActive =
     stage === REQUEST_STAGE.SENDING || stage === REQUEST_STAGE.WAITING
@@ -28,6 +28,7 @@ function App() {
         <RequestComposer
           onSend={send}
           onCancel={cancel}
+          onFormChange={reset}
           disabled={isRequestActive}
           showCancel={isRequestActive}
         />
