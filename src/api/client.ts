@@ -6,6 +6,7 @@ export interface RequestOptions {
   timeoutMs: number
   signal?: AbortSignal
   onTimeout?: () => void
+  onSent?: () => void
 }
 
 export interface RequestResult {
@@ -26,17 +27,21 @@ export async function request(
     timeoutController.abort()
   }, options.timeoutMs)
 
-  const combinedSignal = options.signal
+  const combined = options.signal
     ? createCombinedSignal(options.signal, timeoutController.signal)
-    : timeoutController.signal
+    : { signal: timeoutController.signal, cleanup: () => {} }
 
-  const cleanup = () => clearTimeout(timeoutId)
+  const cleanup = () => {
+    clearTimeout(timeoutId)
+    combined.cleanup()
+  }
 
   try {
     const result = await mockRequest(url, {
       method: options.method,
       body: options.body,
-      signal: combinedSignal,
+      signal: combined.signal,
+      onSent: options.onSent,
     })
 
     cleanup()
@@ -62,13 +67,28 @@ export async function request(
 function createCombinedSignal(
   userSignal: AbortSignal,
   timeoutSignal: AbortSignal
-): AbortSignal {
+): { signal: AbortSignal; cleanup: () => void } {
   const controller = new AbortController()
 
-  const abort = () => controller.abort()
+  if (userSignal.aborted || timeoutSignal.aborted) {
+    controller.abort()
+    return { signal: controller.signal, cleanup: () => {} }
+  }
 
-  userSignal.addEventListener('abort', abort)
-  timeoutSignal.addEventListener('abort', abort)
+  const abort = () => {
+    if (!controller.signal.aborted) {
+      controller.abort()
+    }
+    cleanup()
+  }
 
-  return controller.signal
+  const cleanup = () => {
+    userSignal.removeEventListener('abort', abort)
+    timeoutSignal.removeEventListener('abort', abort)
+  }
+
+  userSignal.addEventListener('abort', abort, { once: true })
+  timeoutSignal.addEventListener('abort', abort, { once: true })
+
+  return { signal: controller.signal, cleanup }
 }

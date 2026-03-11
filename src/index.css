@@ -94,20 +94,58 @@
 .pipeline-stage--active {
   background: #e0f2fe;
   color: #0369a1;
+  box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.3);
 }
 
 .pipeline-stage--success.pipeline-stage--active {
   background: #dcfce7;
   color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3);
 }
 
 .pipeline-stage--error.pipeline-stage--active {
   background: #fef2f2;
   color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.3);
 }
 
 .pipeline-stage-label {
   text-transform: capitalize;
+}
+
+.pipeline-stage--spinner .pipeline-stage-label::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: -0.2em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pipeline-spin 0.7s linear infinite;
+}
+
+.pipeline-stage--pulse {
+  animation: pipeline-pulse 1s ease-in-out infinite;
+}
+
+@keyframes pipeline-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pipeline-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
 }
 
 /* Response Display */

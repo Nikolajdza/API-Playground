@@ -48,8 +48,6 @@ export function useApiRequest() {
     setCountdownSeconds(params.timeoutSeconds)
 
     try {
-      setStage(REQUEST_STAGE.WAITING)
-
       const result = await request(params.url, {
         method: params.method,
         body: params.body || undefined,
@@ -57,6 +55,9 @@ export function useApiRequest() {
         signal: controller.signal,
         onTimeout: () => {
           abortReasonRef.current = ABORT_REASON.TIMEOUT
+        },
+        onSent: () => {
+          setStage(REQUEST_STAGE.WAITING)
         },
       })
 

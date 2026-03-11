@@ -77,6 +77,7 @@ function RequestComposer({
           label="URL"
           type="url"
           value={url}
+          disabled={disabled}
           onChange={(e) => {
             setUrl(e.target.value)
             onFormChange?.()
@@ -92,6 +93,7 @@ function RequestComposer({
           label="Method"
           options={METHOD_OPTIONS}
           value={method}
+          disabled={disabled}
           onChange={(e) => {
             setMethod(e.target.value as HttpMethod)
             onFormChange?.()
@@ -105,6 +107,7 @@ function RequestComposer({
           min={TIMEOUT_SECONDS.MIN}
           max={TIMEOUT_SECONDS.MAX}
           value={timeoutSeconds}
+          disabled={disabled}
           onChange={(e) => {
             setTimeoutSeconds(e.target.value)
             onFormChange?.()
@@ -124,6 +127,7 @@ function RequestComposer({
               id="body"
               className="input textarea"
               value={body}
+              disabled={disabled}
               onChange={(e) => {
                 setBody(e.target.value)
                 onFormChange?.()

@@ -35,6 +35,8 @@ export const DEFAULT_TIMEOUT_MS = 30_000
 export const MOCK_DELAY_MS = {
   MIN: 1000,
   MAX: 3000,
+  SEND_RATIO: 0.15,
+  SEND_MAX: 400,
 } as const
 
 export const KEYBOARD_KEY = {
